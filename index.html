@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>klvsae</title>
     <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23d9778b%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 text-anchor=%22middle%22>✨</text></svg>">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link id="appleIcon" rel="apple-touch-icon" href="">
     <style>
         :root {
             --bg-app: #f7f4f6;
@@ -558,7 +558,7 @@
             <p id="selectedDateLabel">Сегодня</p>
         </div>
         <div class="topbar-actions">
-            <button class="icon-btn" id="todayJumpBtn" title="Вернуться на сегодня">📅</button>
+
             <button class="icon-btn" id="themeBtn" title="Сменить тему">🌓</button>
         </div>
     </div>
@@ -956,6 +956,19 @@
             renderAll();
         }
     };
+(function makePngIcon() {
+    const c = document.createElement('canvas');
+    c.width = 180;
+    c.height = 180;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#d9778b';
+    ctx.fillRect(0, 0, 180, 180);
+    ctx.font = '95px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✨', 90, 98);
+    document.getElementById('appleIcon').href = c.toDataURL('image/png');
+})();
 
     function renderAll() {
         renderWeekStrip();
